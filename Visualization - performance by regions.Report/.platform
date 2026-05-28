@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Visualization - performance by regions"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5fa35e0c-97e1-4cd0-952a-6f27c735b80d"
+  }
+}

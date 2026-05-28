@@ -1,0 +1,9 @@
+relationship 94d9b1ac-bd8c-4891-acd6-c962bcc19c17
+	joinOnDateBehavior: datePartOnly
+	fromColumn: Query1.signup_date
+	toColumn: LocalDateTable_c984205d-743f-4006-8c43-1e0bdc7c9914.Date
+
+relationship AutoDetected_b7fb1e3f-9a09-45de-bd46-ba561b0e97e6
+	fromColumn: Query1.region
+	toColumn: Query2.region
+

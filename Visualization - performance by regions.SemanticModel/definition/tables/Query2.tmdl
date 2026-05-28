@@ -1,0 +1,76 @@
+table Query2
+	lineageTag: 75550d7f-f792-4664-9449-2786fc2e68fd
+
+	column avg_likes
+		dataType: int64
+		formatString: 0
+		lineageTag: 74c2bd39-1ed0-4c7f-85f3-6ad7227a05c4
+		summarizeBy: none
+		sourceColumn: avg_likes
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_cmts
+		dataType: int64
+		formatString: 0
+		lineageTag: 332ec19f-3fe4-4c2e-bde2-8e3921441eac
+		summarizeBy: none
+		sourceColumn: avg_cmts
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_shares
+		dataType: int64
+		formatString: 0
+		lineageTag: bbb5bc99-75ff-477e-8ccd-ddd611069e7c
+		summarizeBy: none
+		sourceColumn: avg_shares
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_watch_time
+		dataType: double
+		lineageTag: 1734340e-6c53-4612-b413-5c7b6ad577ab
+		summarizeBy: none
+		sourceColumn: avg_watch_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_session_durations
+		dataType: double
+		lineageTag: 49e3fed8-12ec-42f7-943e-d7d2509faef2
+		summarizeBy: none
+		sourceColumn: avg_session_durations
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column region
+		dataType: string
+		lineageTag: 24647096-e847-44cc-809c-1d04f27b6355
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column country
+		dataType: string
+		lineageTag: dbbf8ee3-02bc-42ba-ac60-cde5ab8a1506
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Query2 = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-8G19OSG\DATACAMP_SQL", "mobile_app_performance_analysis", [Query="SELECT AVG(post_likes) AS avg_likes, #(lf)       AVG(post_comments) AS avg_cmts, #(lf)       AVG(post_shares) AS avg_shares, #(lf)       ROUND(AVG(watch_time_seconds),2) AS avg_watch_time, #(lf)       ROUND(AVG(session_duration_minutes), 2)#(lf)       AS avg_session_durations,#(lf)       region, #(lf)       country#(lf)FROM  [mobile_app_performance_analysis].[dbo].[users] AS u#(lf)LEFT JOIN [mobile_app_performance_analysis].[dbo].[engagements] AS e#(lf)ON u.user_id = e.user_id#(lf)GROUP BY country, region#(lf)ORDER BY avg_likes DESC, avg_cmts DESC, avg_shares DESC, avg_watch_time DESC, avg_session_durations DESC;"])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+

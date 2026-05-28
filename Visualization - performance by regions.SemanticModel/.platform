@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Visualization - performance by regions"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "b0712ebc-bf3d-4af2-89b6-4995744c08ff"
+  }
+}

@@ -1,0 +1,187 @@
+table Query1
+	lineageTag: 42a1196b-c89e-49f5-ab29-602b7e441327
+
+	column country
+		dataType: string
+		lineageTag: 6fa453c4-eabf-440a-9a4b-7f3509f31720
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column region
+		dataType: string
+		lineageTag: 6af70566-b2f2-4646-9739-dd18312d97e8
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	column signup_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 25b012d7-ef8e-41f3-b085-d1c993833478
+		summarizeBy: none
+		sourceColumn: signup_date
+
+		variation Variation
+			isDefault
+			relationship: 94d9b1ac-bd8c-4891-acd6-c962bcc19c17
+			defaultHierarchy: LocalDateTable_c984205d-743f-4006-8c43-1e0bdc7c9914.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_likes
+		dataType: int64
+		formatString: 0
+		lineageTag: d2c1be05-1abc-48c2-a847-56658d25a7b3
+		summarizeBy: sum
+		sourceColumn: avg_likes
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_cmts
+		dataType: int64
+		formatString: 0
+		lineageTag: 15f24b23-44c0-41ea-af05-93fa23059053
+		summarizeBy: sum
+		sourceColumn: avg_cmts
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_shares
+		dataType: int64
+		formatString: 0
+		lineageTag: 09ee19cd-c039-4c96-a28d-432f12b4a66b
+		summarizeBy: sum
+		sourceColumn: avg_shares
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_watch_time
+		dataType: double
+		lineageTag: fd3941ea-4188-4b3a-ad24-eaf931343834
+		summarizeBy: sum
+		sourceColumn: avg_watch_time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column avg_session_durations
+		dataType: double
+		lineageTag: f0cddedc-457a-45b8-a78b-f046adab24ee
+		summarizeBy: sum
+		sourceColumn: avg_session_durations
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column count_account_type
+		dataType: int64
+		formatString: 0
+		lineageTag: 9bfbf0b1-fe11-482b-8213-223cef36dbf5
+		summarizeBy: sum
+		sourceColumn: count_account_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column subscription_type
+		dataType: string
+		lineageTag: 744ab2d9-8bb2-4391-9e53-b4fd3ad30f78
+		summarizeBy: none
+		sourceColumn: subscription_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column content_type
+		dataType: string
+		lineageTag: ae1844c7-046e-473f-a8c3-98fa52984b49
+		summarizeBy: none
+		sourceColumn: content_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_caption_length
+		dataType: int64
+		formatString: 0
+		lineageTag: 0eddde5d-7be0-45fa-88e0-2b3550aabc5d
+		summarizeBy: sum
+		sourceColumn: avg_caption_length
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_hashtags_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 04cac3aa-85fa-45b9-97e6-47899b6dbe4b
+		summarizeBy: sum
+		sourceColumn: avg_hashtags_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column avg_views
+		dataType: int64
+		formatString: 0
+		lineageTag: 4815494e-c6de-4a1b-a8b6-81ae16408f5d
+		summarizeBy: sum
+		sourceColumn: avg_views
+
+		annotation SummarizationSetBy = Automatic
+
+	column username
+		dataType: string
+		lineageTag: 60cb4057-496e-4021-867d-4fbfbbdabe03
+		summarizeBy: none
+		sourceColumn: username
+
+		annotation SummarizationSetBy = Automatic
+
+	column full_name
+		dataType: string
+		lineageTag: 7bbf308d-b9b9-44db-ac1d-d3d7cff6563f
+		summarizeBy: none
+		sourceColumn: full_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column following_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 30cc23cb-bc99-47a8-b3a4-a5409b48fd23
+		summarizeBy: sum
+		sourceColumn: following_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column followers_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a6b661d-80a1-421a-a42d-57a6d5a44a13
+		summarizeBy: sum
+		sourceColumn: followers_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_sponsored
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a863e2fc-1875-4a01-b8b6-228f90fea6d5
+		summarizeBy: none
+		sourceColumn: is_sponsored
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Query1 = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database("DESKTOP-8G19OSG\DATACAMP_SQL", "mobile_app_performance_analysis", [Query="WITH s AS (SELECT COUNT(username) AS number_of_users, country, region, signup_date #(lf)FROM  [mobile_app_performance_analysis].[dbo].[users]#(lf)GROUP BY country, region, signup_date)#(lf)#(lf)#(lf)SELECT s.region, #(lf)       s.country, #(lf)       s.signup_date,#(lf)       AVG(post_likes) AS avg_likes, #(lf)       AVG(post_comments) AS avg_cmts, #(lf)       AVG(post_shares) AS avg_shares, #(lf)       ROUND(AVG(watch_time_seconds),2) AS avg_watch_time, #(lf)       ROUND(AVG(session_duration_minutes), 2)#(lf)       AS avg_session_durations,#(lf)       COUNT(DISTINCT username) AS count_account_type,#(lf)       subscription_type,#(lf)       p.content_type, #(lf)       ROUND(AVG(p.caption_length), 2) AS avg_caption_length, #(lf)       AVG(p.hashtags_count) AS avg_hashtags_count, #(lf)       AVG(p.views) AS avg_views,#(lf)       u.username, #(lf)       u.full_name,#(lf)       following_count, #(lf)       followers_count,#(lf)       is_sponsored#(lf)FROM  [mobile_app_performance_analysis].[dbo].[users] AS u#(lf)LEFT JOIN [mobile_app_performance_analysis].[dbo].[engagements] AS e#(lf)ON u.user_id = e.user_id#(lf)JOIN s #(lf)ON s.country = u.country AND s.region = u.region#(lf)LEFT JOIN [mobile_app_performance_analysis].[dbo].[posts] AS p#(lf)ON u.user_id = p.user_id #(lf)WHERE u.subscription_type IS NOT NULL AND p.content_type IS NOT NULL AND (followers_count - following_count) > 10000#(lf)GROUP BY s.country, s.region, u.subscription_type, s.signup_date, p.content_type, u.username, u.full_name, following_count, #(lf)       followers_count,#(lf)       is_sponsored#(lf)ORDER BY s.signup_date, u.full_name;#(lf)#(lf)"])
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
+	annotation PBI_NavigationStepName = Navigation
+

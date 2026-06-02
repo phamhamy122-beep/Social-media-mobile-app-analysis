@@ -45,6 +45,6 @@ SOCIAL MEDIA MOBILE APP DATASET
 - is_sponsored
 
 ## Visualization
-
+![Screenshot of the Power BI dashboard.](https://github.com/phamhamy122-beep/Social-media-mobile-app-analysis/blob/master/Dashboard%20Screenshot.png)
 Please download the .pbix file to view the dashboard. 
 

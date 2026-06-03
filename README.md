@@ -1,7 +1,8 @@
 # Zuno App Growth and Engagement Performance Analysis
 This data analysis project is to investigate the performance of a fictional social media app called Zuno. Zuno is a social media platform providing users with different features such as posting text-form blogs, videos, stories or livestream, and facilitating mediated interactions between users and also creativities. 
 ## Description of the project
-Tools used: SQL, Power BI
+### Tools used: SQL, Power BI
+
 The project aims to investigate the performance of activities on Zuno from different angles, for example, performance across regions, subscription types, content types and active users (influencers)
 The dataset consists of three tables: users, engagements and posts. All tables were imported to Microsoft SQL Server for data analysis. Then, the query results were imported to Power BI for visualization. 
 SOCIAL MEDIA MOBILE APP DATASET
